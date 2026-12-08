@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import InstaGrid from '../components/InstaGrid.astro';
+import { salon } from '../data/salon';
+---
+<Base title="Gallery" description="Brows, lashes and facials from our salon.">
+  <PageHead title="Gallery" lede="Recent work from the salon. Every photo is shared with the client's permission." />
+  <section class="section section--white">
+    <div class="wrap">
+      <InstaGrid count={12} />
+      <p class="follow">More on Instagram: <a href={salon.instagram.url} rel="noopener">@{salon.instagram.handle}</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .follow { margin-top: 2rem; }
+</style>

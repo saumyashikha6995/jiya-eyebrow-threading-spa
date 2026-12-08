@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import Thread from '../components/Thread.astro';
+import Menu from '../components/Menu.astro';
+import InstaGrid from '../components/InstaGrid.astro';
+import { salon } from '../data/salon';
+const bookHref = salon.booking.url || '/book/';
+---
+<Base>
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <Thread animate class="hero__thread" />
+        <h1>{salon.tagline}</h1>
+        <p class="lede">{salon.intro}</p>
+        <div class="actions">
+          <a class="btn btn--solid" href={bookHref}>Book a visit</a>
+          <a class="btn btn--line" href="/services/">See prices</a>
+        </div>
+      </div>
+
+      <aside class="visit" aria-label="Visit today">
+        <h2 class="visit__title">Opening hours</h2>
+        <dl class="visit__hours">
+          {salon.hours.map((h) => (<><dt>{h.days}</dt><dd>{h.time}</dd></>))}
+        </dl>
+        <p class="visit__where">
+          {salon.address.line1}, {salon.address.city}<br />
+          <a href={salon.address.mapUrl} rel="noopener">Get directions</a> or call <a href={salon.phoneHref}>{salon.phone}</a>
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="head">
+        <h2>Threading prices</h2>
+        <p class="muted">Our main craft: a twisted cotton thread, no wax or chemicals. Eyebrows take about ten minutes.</p>
+      </div>
+      <Menu groups={['Threading']} showHeadings={false} />
+      <p class="more"><a href="/services/">Tinting, waxing and facial prices</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap steps">
+      <h2>Your first threading visit</h2>
+      <ol>
+        <li><h3>Tell us the shape you like</h3><p>Bring a photo, or ask us to follow your natural arch.</p></li>
+        <li><h3>We map and thread</h3><p>A twisted cotton thread lifts each hair from the root, in neat rows.</p></li>
+        <li><h3>Calm the skin</h3><p>Aloe gel goes on straight away. Any redness usually fades within the hour.</p></li>
+        <li><h3>Come back in three to four weeks</h3><p>That is when most brows start to lose their shape.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="head head--row">
+        <h2>From our Instagram</h2>
+        <a href={salon.instagram.url} rel="noopener">Follow @{salon.instagram.handle}</a>
+      </div>
+      <InstaGrid count={6} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 7vw, 5.5rem); }
+  .hero__grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: end; }
+  .hero__text :global(.hero__thread) { width: min(520px, 90%); margin-bottom: 1.25rem; }
+  h1 { max-width: 12ch; }
+  .lede { max-width: 44ch; margin-bottom: 1.75rem; }
+
+  .visit {
+    border-left: 3px solid var(--haldi);
+    padding: 0.25rem 0 0.25rem 1.5rem;
+  }
+  .visit__title { font-size: var(--step-2); }
+  .visit__hours { display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 1rem; margin: 0 0 1.25rem; }
+  .visit__hours dt { font-weight: 600; }
+  .visit__hours dd { margin: 0; }
+  .visit__where { margin: 0; }
+
+  @media (max-width: 820px) { .hero__grid { grid-template-columns: 1fr; } }
+
+  .head { margin-bottom: 2rem; }
+  .head--row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 2rem; }
+  .more { margin-top: 2rem; }
+
+  .steps h2 { margin-bottom: 2rem; }
+  .steps ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; counter-reset: step; }
+  .steps li { counter-increment: step; border-top: 2px solid var(--kohl); padding-top: 1rem; }
+  .steps li::before { content: counter(step); font-family: var(--display); font-size: var(--step-3); color: var(--rosewood); display: block; line-height: 1; margin-bottom: 0.5rem; }
+  .steps h3 { font-size: var(--step-1); }
+  .steps p { color: var(--kohl-soft); margin: 0; }
+</style>

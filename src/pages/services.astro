@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Menu from '../components/Menu.astro';
+import { salon } from '../data/salon';
+const bookHref = salon.booking.url || '/book/';
+---
+<Base title="Services and prices" description="Eyebrow threading, tinting, waxing and facial prices.">
+  <PageHead title="Services and prices" lede="Times are a guide. Ask us about combining services in one visit." />
+  <section class="section section--white">
+    <div class="wrap">
+      <Menu />
+      <div class="actions cta">
+        <a class="btn btn--solid" href={bookHref}>Book a visit</a>
+        <a class="btn btn--line" href={salon.phoneHref}>Call {salon.phone}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cta { margin-top: 3.5rem; }
+</style>

@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+---
+<Base title="About" description="The people and practices behind our salon.">
+  <PageHead title="About Jiya" />
+  <section class="section section--white">
+    <div class="wrap about">
+      <div>
+        <h2>Our story</h2>
+        <!-- TODO: replace with the founders' own story -->
+        <p class="todo">The founders' story goes here: who started Jiya, where they learned threading, and what they want every client to feel when they leave.</p>
+      </div>
+      <div>
+        <h2>How we keep things clean</h2>
+        <!-- TODO: founders to confirm these practices -->
+        <ul class="list">
+          <li>A fresh length of thread for every client, never reused.</li>
+          <li>Hands washed and tools sanitised between appointments.</li>
+          <li>Single-use wax spatulas, with no double-dipping.</li>
+          <li>Towels and bed covers changed after each facial.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .about { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 3rem 5rem; }
+  .todo { border-left: 3px solid var(--haldi); padding-left: 1rem; color: var(--kohl-soft); }
+  .list { padding-left: 1.2rem; }
+  .list li { margin-bottom: 0.6rem; }
+  .list li::marker { color: var(--haldi); }
+</style>

@@ -1,0 +1,139 @@
+---
+import '@fontsource/marcellus/400.css';
+import '@fontsource-variable/karla';
+import '../styles/global.css';
+import { salon, navLinks } from '../data/salon';
+
+interface Props { title?: string; description?: string }
+const { title, description = salon.intro } = Astro.props;
+const fullTitle = title ? `${title} | ${salon.name}` : `${salon.name} | Eyebrow threading, waxing and facials`;
+const path = Astro.url.pathname;
+const bookHref = salon.booking.url || '/book/';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BeautySalon',
+  name: salon.name,
+  telephone: salon.phone,
+  email: salon.email,
+  sameAs: [salon.instagram.url],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${salon.address.line1} ${salon.address.line2}`.trim(),
+    addressLocality: salon.address.city,
+    addressRegion: salon.address.region,
+    postalCode: salon.address.postcode,
+  },
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {salon.draft && <meta name="robots" content="noindex" />}
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    {salon.draft && (
+      <div class="draft" role="note">
+        Draft for founder review. Address, phone, hours and prices are placeholders until confirmed.
+      </div>
+    )}
+
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="wordmark" href="/" aria-label={`${salon.name}, home`}>
+          <span class="wordmark__name">Jiya</span>
+          <span class="wordmark__sub">Eyebrow Threading and Spa</span>
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            {navLinks.map((l) => (
+              <li><a href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <a class="btn btn--solid book" href={bookHref}>Book a visit</a>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="site-footer">
+      <div class="wrap foot">
+        <div>
+          <p class="foot__name">{salon.name}</p>
+          <address>
+            {salon.address.line1}, {salon.address.line2}<br />
+            {salon.address.city}, {salon.address.region} {salon.address.postcode}
+          </address>
+          <p><a href={salon.phoneHref}>{salon.phone}</a></p>
+        </div>
+        <div>
+          <p class="foot__head">Hours</p>
+          <dl class="hours">
+            {salon.hours.map((h) => (<><dt>{h.days}</dt><dd>{h.time}</dd></>))}
+          </dl>
+        </div>
+        <div>
+          <p class="foot__head">Elsewhere</p>
+          <p><a href={salon.instagram.url} rel="noopener">Instagram @{salon.instagram.handle}</a></p>
+          <p><a href="/policies/">Booking, payment and refund policies</a></p>
+        </div>
+      </div>
+      <div class="wrap small foot__legal">© {new Date().getFullYear()} {salon.name}</div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 10; background: var(--white); padding: 0.5rem 1rem; }
+
+  .draft {
+    background: var(--haldi);
+    color: var(--kohl);
+    font-size: var(--step--1);
+    text-align: center;
+    padding: 0.45rem 1rem;
+  }
+
+  .site-header { border-bottom: 1px solid var(--blush-deep); }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding-block: 1rem;
+  }
+  .wordmark { display: grid; text-decoration: none; color: var(--kohl); line-height: 1; }
+  .wordmark__name { font-family: var(--display); font-size: 2rem; }
+  .wordmark__sub { font-size: 0.78rem; color: var(--kohl-soft); margin-top: 0.2rem; }
+
+  nav { margin-left: auto; }
+  nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+  nav a { color: var(--kohl); text-decoration: none; font-weight: 500; }
+  nav a:hover, nav a[aria-current='page'] { color: var(--rosewood); text-decoration: underline; text-decoration-color: var(--haldi); text-decoration-thickness: 2px; }
+
+  @media (max-width: 880px) {
+    .bar { flex-wrap: wrap; gap: 0.75rem 1rem; }
+    nav { order: 3; width: 100%; margin: 0; overflow-x: auto; }
+    nav ul { gap: 1.1rem; font-size: var(--step--1); white-space: nowrap; }
+    .book { margin-left: auto; padding: 0.6em 1.1em; }
+  }
+
+  .site-footer { background: var(--kohl); color: var(--blush); padding-block: 3.5rem 1.5rem; }
+  .site-footer a { color: var(--blush); }
+  .foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 2rem; }
+  .foot__name { font-family: var(--display); font-size: var(--step-1); }
+  .foot__head { font-weight: 700; margin-bottom: 0.5rem; }
+  address { font-style: normal; margin-bottom: 1em; }
+  .hours { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 1rem; margin: 0; }
+  .hours dd { margin: 0; }
+  .foot__legal { margin-top: 3rem; opacity: 0.7; }
+</style>

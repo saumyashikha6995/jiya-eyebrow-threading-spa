@@ -1,0 +1,42 @@
+---
+// The price list, set like a printed salon menu: name, dotted leader, price.
+import { menu } from '../data/salon';
+interface Props { groups?: string[]; showHeadings?: boolean }
+const { groups, showHeadings = true } = Astro.props;
+const shown = groups ? menu.filter((g) => groups.includes(g.group)) : menu;
+---
+<div class="menu">
+  {shown.map((g) => (
+    <section class="group" aria-labelledby={`g-${g.group.replace(/\W+/g, '-')}`}>
+      {showHeadings && <h3 id={`g-${g.group.replace(/\W+/g, '-')}`}>{g.group}</h3>}
+      {showHeadings && g.note && <p class="note">{g.note}</p>}
+      <ul>
+        {g.items.map((i) => (
+          <li>
+            <span class="name">{i.name}</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="time">{i.minutes} min</span>
+            <span class="price">${i.price}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<style>
+  .menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 3rem 4rem; }
+  .menu:has(> .group:only-child) { max-width: 640px; }
+  h3 { margin-bottom: 0.25rem; }
+  .note { color: var(--kohl-soft); font-size: var(--step--1); margin-bottom: 1rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding-block: 0.45rem;
+  }
+  .leader { flex: 1; border-bottom: 2px dotted var(--blush-deep); transform: translateY(-0.3em); min-width: 1rem; }
+  .time { color: var(--kohl-soft); font-size: var(--step--1); white-space: nowrap; }
+  .price { font-family: var(--display); font-size: var(--step-1); min-width: 3ch; text-align: right; }
+</style>

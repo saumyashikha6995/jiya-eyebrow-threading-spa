@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { salon } from '../data/salon';
+const a = salon.address;
+---
+<Base title="Visit us" description="Address, opening hours and how to reach us.">
+  <PageHead title="Visit us" />
+  <section class="section section--white">
+    <div class="wrap contact">
+      <div>
+        <h2>Find us</h2>
+        <address>
+          {a.line1}, {a.line2}<br />{a.city}, {a.region} {a.postcode}
+        </address>
+        <p><a class="btn btn--line" href={a.mapUrl} rel="noopener">Open in Google Maps</a></p>
+      </div>
+      <div>
+        <h2>Opening hours</h2>
+        <dl class="hours">
+          {salon.hours.map((h) => (<><dt>{h.days}</dt><dd>{h.time}</dd></>))}
+        </dl>
+      </div>
+      <div>
+        <h2>Get in touch</h2>
+        <ul class="reach">
+          <li>Call <a href={salon.phoneHref}>{salon.phone}</a></li>
+          <li>Email <a href={`mailto:${salon.email}`}>{salon.email}</a></li>
+          <li>Message us on <a href={salon.instagram.url} rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 3rem; }
+  h2 { font-size: var(--step-2); }
+  address { font-style: normal; margin-bottom: 1.25rem; }
+  .hours { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1.25rem; margin: 0; }
+  .hours dt { font-weight: 600; }
+  .hours dd { margin: 0; }
+  .reach { list-style: none; padding: 0; margin: 0; }
+  .reach li { margin-bottom: 0.6rem; }
+</style>

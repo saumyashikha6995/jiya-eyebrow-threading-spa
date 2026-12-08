@@ -1,0 +1,41 @@
+---
+// Photos for the gallery. Put the salon's own Instagram photos in
+// public/images/gallery/ and list them here. Until then, empty frames show.
+import { salon } from '../data/salon';
+interface Props { count?: number }
+const { count = 6 } = Astro.props;
+
+// TODO: add real photos, e.g. { src: '/images/gallery/brows-01.jpg', alt: 'Arched brows after threading' }
+const photos: { src: string; alt: string }[] = [];
+const frames = photos.length ? photos.slice(0, count) : Array.from({ length: count });
+---
+<ul class="grid">
+  {frames.map((p: any) => (
+    <li>
+      {p ? (
+        <img src={p.src} alt={p.alt} loading="lazy" width="600" height="750" />
+      ) : (
+        <a class="empty" href={salon.instagram.url} rel="noopener">
+          <svg viewBox="0 0 100 40" aria-hidden="true"><path d="M2 36 C 20 34, 30 8, 52 7 C 70 6, 86 16, 98 30" /></svg>
+          <span>Photo from Instagram</span>
+        </a>
+      )}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .grid {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; gap: 0.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(45%, 220px), 1fr));
+  }
+  img, .empty { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; border-radius: var(--radius); }
+  .empty {
+    display: grid; place-content: center; justify-items: center; gap: 0.6rem;
+    background: var(--blush-deep); color: var(--kohl-soft); text-decoration: none; font-size: var(--step--1);
+  }
+  .empty svg { width: 60%; }
+  .empty path { fill: none; stroke: var(--haldi); stroke-width: 2; stroke-linecap: round; }
+  .empty:hover { color: var(--rosewood); }
+</style>

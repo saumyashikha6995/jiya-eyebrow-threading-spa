@@ -1,0 +1,103 @@
+/* Palette: kohl ink on blush, with a turmeric thread. */
+:root {
+  --kohl: #221c33;
+  --kohl-soft: #4a4258;
+  --blush: #f7e9e6;
+  --blush-deep: #edd3ce;
+  --rosewood: #8a3346;
+  --haldi: #d9961c;
+  --white: #fffdfc;
+
+  --display: 'Marcellus', 'Iowan Old Style', Georgia, serif;
+  --body: 'Karla Variable', 'Karla', system-ui, sans-serif;
+
+  /* Type scale, ratio 1.25 from 18px body */
+  --step--1: 0.889rem;
+  --step-0: 1.125rem;
+  --step-1: 1.406rem;
+  --step-2: 1.758rem;
+  --step-3: 2.197rem;
+  --step-4: clamp(2.4rem, 1.6rem + 3.4vw, 4.4rem);
+
+  --measure: 66ch;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --radius: 14px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--blush);
+  color: var(--kohl);
+  font-family: var(--body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+}
+
+img { max-width: 100%; display: block; }
+
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.12;
+  margin: 0 0 0.5em;
+  letter-spacing: -0.005em;
+}
+h1 { font-size: var(--step-4); }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-2); }
+
+p { margin: 0 0 1em; max-width: var(--measure); }
+
+a { color: var(--rosewood); text-underline-offset: 0.18em; }
+a:hover { color: var(--kohl); }
+
+:focus-visible {
+  outline: 3px solid var(--haldi);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: min(1120px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.section { padding-block: clamp(3rem, 8vw, 6rem); }
+.section--white { background: var(--white); }
+.section--kohl { background: var(--kohl); color: var(--blush); }
+.section--kohl a { color: var(--blush); }
+
+.lede { font-size: var(--step-1); line-height: 1.5; color: var(--kohl-soft); }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.8em 1.4em;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--kohl);
+  transition: background-color 0.15s, color 0.15s;
+}
+.btn--solid { background: var(--kohl); color: var(--blush); }
+.btn--solid:hover { background: var(--rosewood); border-color: var(--rosewood); color: var(--white); }
+.btn--line { background: transparent; color: var(--kohl); }
+.btn--line:hover { background: var(--kohl); color: var(--blush); }
+.btn[aria-disabled='true'] { opacity: 0.55; pointer-events: none; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.muted { color: var(--kohl-soft); }
+.small { font-size: var(--step--1); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
